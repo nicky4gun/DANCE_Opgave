@@ -7,7 +7,7 @@ public class Main {
         team[1] = new Breakdancer("Juan", "Breakdancing");
         team[2] = new ElectricBoogieDancer("Earth, wind & fire", "BoogieDancing");
         team[3] = new Tictok("Chris", "Cringe");
-        team[4] = new hiphop("john", "hiphopper");
+        team[4] = new hiphop("john", "Hiphopper");
 
         for (Dancer dancer : team) {
             dancer.dance();
