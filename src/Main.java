@@ -1,15 +1,20 @@
+import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
-        Dancer[] team = new Dancer[5];
+        ArrayList<Dancer> dancers = new ArrayList<>();
 
-        team[0] = new Dancer("Jackson", "Disco");
-        team[1] = new Breakdancer("Juan", "Breakdancing");
-        team[2] = new ElectricBoogieDancer("Earth, wind & fire", "BoogieDancing");
-        team[3] = new Tictok("Chris", "Cringe");
-        team[4] = new hiphop("john", "Hiphopper");
+        Dancer dancer1 = new Dancer("Jackson", "Disco");
+        Dancer dancer2 = new Breakdancer("Juan", "Breakdancing");
+        Dancer dancer3 = new ElectricBoogieDancer("Earth, wind & fire", "BoogieDancing");
+        Dancer dancer4 = new Tictok("Chris", "Cringe");
 
-        for (Dancer dancer : team) {
+        dancers.add(dancer1);
+        dancers.add(dancer2);
+        dancers.add(dancer3);
+        dancers.add(dancer4);
+
+        for (Dancer dancer : dancers) {
             dancer.dance();
             dancer.showInfo();
             dancer.introduce();
@@ -22,7 +27,21 @@ public class Main {
             System.out.println(); // New Line
         }
 
-        DanceBattle.danceBattleSimulation(team[0], team[1]);
+        DanceBattle battle = new DanceBattle();
+        Dancer winner = battle.danceBattleSimulation(dancer1, dancer2);
+
+        System.out.println("--- Dance Battle ---");
+        System.out.println("DanceBattle: " + dancer1.getName() + " vs "+ dancer2.getName());
+
+        if (dancer1.getScore() > dancer2.getScore()) {
+            System.out.println("Winner is " + dancer1.getName() + ": " + dancer1.getScore() + " points");
+            System.out.println("2nd place is " + dancer2.getName() + ": " + dancer2.getScore() + " points");
+        } else if (dancer2.getScore() > dancer1.getScore()) {
+            System.out.println("Winner is " + dancer2.getName() + ": " + dancer2.getScore() + " points");
+            System.out.println("2nd place is " + dancer1.getName() + ": " + dancer1.getScore() + " points");
+        } else {
+            System.out.println("Battle was a tie!");
+        }
     } // main String
 } // main class
 
